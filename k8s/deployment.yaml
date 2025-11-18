@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selfheal-deployment
+  labels:
+    app: selfheal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: selfheal
+  template:
+    metadata:
+      labels:
+        app: selfheal
+    spec:
+      containers:
+        - name: selfheal-container
+          image: selfheal:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "200Mi"
+            limits:
+              cpu: "150m"
+              memory: "400Mi"
+          livenessProbe:
+            httpGet:
+              path: /hello
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /hello
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10

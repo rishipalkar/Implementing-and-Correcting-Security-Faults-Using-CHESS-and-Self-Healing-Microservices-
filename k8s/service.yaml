@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: selfheal-service
+spec:
+  selector:
+    app: selfheal
+  type: NodePort # Expose to host
+  ports:
+    - protocol: TCP
+      port: 8080 # Cluster port
+      targetPort: 8080 # Container port
+      nodePort: 30080 # Host port (can be 30000-32767)
